@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Home</title>
+    <link rel="stylesheet" href="/home.css"> <!-- Correct path -->
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin/addhotel">AddHotel</a>
+    </nav>
+    <h1 class="text-red-600">Welcome to Our Hotel</h1>
+    <br>
+    <h1 class="text-blue-800">Here are our best hotels</h1>
+    <ul>
+        <% for(let i=0;i<arr.length; i++){%>
+<li>
+    <%= arr[i].hname %>
+</li>
+
+
+            <% } %>
+    </ul>
+</body>
+</html>

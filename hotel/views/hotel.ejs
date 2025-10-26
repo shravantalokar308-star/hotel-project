@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/hotel.css">
+</head>
+<body>
+    <header>
+    <nav>
+<div class="upper">
+<p>airbnb</p>
+</div>
+<div class="lower">
+<a href="/">Home</a>
+<a href="/admin/addhotel">Add Hotel</a>
+</div>
+    </nav>
+    </header>
+    <section>
+<div class="container">
+<div class="hero">
+<h1>Here are our registered hotels</h1>
+<br>
+<br>
+<% if (registeredhotels && registeredhotels.length > 0) { %>
+  <% for(let i = 0; i < registeredhotels.length; i++) { %>
+    <li class="hotel-card">
+      <img src="<%= registeredhotels[i].himage %>" alt="Hotel Image" class="hotel-img">
+      <div class="hotel-info">
+        <h3><%= registeredhotels[i].hname %></h3>
+        <p><strong>Address:</strong> <%= registeredhotels[i].hadd %></p>
+        <p><strong>Price:</strong> ₹<%= registeredhotels[i].hprice %></p>
+        <p><strong>Rating:</strong> ⭐<%= registeredhotels[i].hrating %></p>
+      </div>
+    </li>
+  <% } %>
+<% } else { %>
+  <p>No hotels registered yet.</p>
+<% } %>
+
+    </section>
+</body>
+</html>
